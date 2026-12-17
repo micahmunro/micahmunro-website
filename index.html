@@ -195,6 +195,14 @@
     .hero-lede{font-size:16.5px}
     .wrap{padding:0 16px}
   }
+
+  .contact-form{display:grid;gap:14px;margin-top:18px}
+  .contact-form label{display:grid;gap:6px;font-size:14px;font-weight:700}
+  .contact-form input[type="text"],.contact-form input[type="email"],.contact-form input[type="tel"],.contact-form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-weight:400}
+  .contact-form textarea{min-height:120px;resize:vertical}
+  .contact-form .opt-in{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400;color:var(--muted);line-height:1.5}
+  .contact-form .opt-in input{margin-top:4px;flex:0 0 auto}
+  .contact-form .opt-in a{font-weight:700;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -330,9 +338,27 @@
           <p style="color:var(--muted);margin:0 0 6px"><strong style="color:var(--text)">Micah Munro</strong> (sole proprietor)<br>Benson Crew at Real Broker Ontario Ltd.</p>
           <p style="color:var(--muted);margin:0 0 6px">130 King Street West, Suite 1900, Toronto, ON M5X 1E3</p>
           <p style="margin:14px 0 0"><a href="mailto:Micah@MicahMunro.com" style="font-weight:700">Micah@MicahMunro.com</a><br><a href="tel:+13658094643" style="font-weight:700">(365) 809-4643</a></p>
-          <p style="margin:18px 0 0;display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-primary" href="mailto:Micah@MicahMunro.com">Send an email</a>
-          </p>
+          <form class="contact-form" action="https://formspree.io/f/xdezlnav" method="POST">
+            <input type="hidden" name="_subject" value="New micahmunro.com contact form submission">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+            <label>Name
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label>Email address
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label>Phone number (optional)
+              <input type="tel" name="phone" autocomplete="tel">
+            </label>
+            <label>Message
+              <textarea name="message" required></textarea>
+            </label>
+            <label class="opt-in">
+              <input type="checkbox" name="text_opt_in" value="yes">
+              <span>I agree to be contacted by Micah Munro via call, email, and text for real estate services. To opt out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary. <a href="https://micahmunro.com/privacy.html">Privacy Policy</a>. <a href="https://micahmunro.com/terms.html">Terms of Use</a>.</span>
+            </label>
+            <button class="btn btn-primary" type="submit">Send message</button>
+          </form>
         </div>
         <div class="sms-note">
           <h3>Text messaging</h3>
